@@ -1,4 +1,5 @@
 console.log("Hello World!!");
+console.log("This is my first JavaScript program.","This is a second argument.","Third argument can be a number:", 1234, "or a boolean:", true);
 
 
 /* console = an object

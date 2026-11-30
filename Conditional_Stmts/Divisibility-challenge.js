@@ -6,7 +6,7 @@ const r1 = require('readline').createInterface({
 r1.question("Enter a number:", function(input){
     let number = Number(input);
     if(number %3 ==0 && number%5==0){
-        console.log("FizzBuzz");
+        console.log("FizzBuzz");pwd
     }
     else if(number%3 == 0 && number%5 != 0){
         console.log("Fizz");

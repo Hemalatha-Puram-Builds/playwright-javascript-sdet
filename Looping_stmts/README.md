@@ -1,5 +1,4 @@
-> Quick revision notes for JavaScript fundamentals, QA Automation and
-> SDET interviews.
+> Quick revision notes for JavaScript looping statements fundamentals
 
 ## 1. Why use loops?
 

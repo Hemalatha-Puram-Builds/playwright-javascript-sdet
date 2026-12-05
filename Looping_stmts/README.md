@@ -24,10 +24,9 @@
 
   `for...of`            Iterates over values           Depends on iterable
                         of iterables          
-
-  `for...in`            Iterates over                    Depends on object
-                        enumerable property   
-                        keys                  
+  `for...in`            Iterates over enumerable       Depends on Object
+                        property of keys          
+                 
   ------------------------------------------------------------------------
 
 ### `for`

@@ -689,3 +689,259 @@ demo();
 1. Allows accidental redeclaration.
 2. Ignores ordinary block boundaries.
 3. Hoisting can cause unexpected
+## 10. Lexical Scope, Variable Shadowing & Scope Chain Lookup
+
+### 10.1 What is Lexical Scope?
+
+Lexical Scope means JavaScript determines which variables a function can access based on **where the function is defined (written) in the code**, not where it is called.
+
+In simple words:
+- An inner function can access its own variables.
+- An inner function can access variables from its outer function.
+- An inner function can access global variables.
+- An outer function cannot directly access variables declared inside its inner function.
+
+**Example:**
+
+```javascript
+function outerFunction() {
+    let username = "Lilly";
+
+    function innerFunction() {
+        console.log(username);
+    }
+
+    innerFunction();
+}
+
+outerFunction();
+```
+
+**Output:**
+```text
+Lilly
+```
+
+**Explanation:**
+
+- `username` is declared inside `outerFunction()`.
+- `innerFunction()` is defined inside `outerFunction()`.
+- Therefore, `innerFunction()` can access the `username` variable from its enclosing scope.
+
+### 10.2 Lexical Scope: Definition Location vs Calling Location
+
+Variable accessibility depends on where a function is defined, not where it is called.
+
+**Example:**
+
+```javascript
+function functionA() {
+    console.log(username);
+}
+
+function functionB() {
+    let username = "Lilly";
+    functionA();
+}
+
+functionB();
+```
+
+**Output:**
+```text
+ReferenceError
+```
+
+**Explanation:**
+
+- `functionA()` is defined in the global scope.
+- `username` is declared locally inside `functionB()`.
+- Even though `functionA()` is called from `functionB()`, it cannot access `functionB()`'s local variable.
+- JavaScript follows lexical scope, not the calling location.
+
+### 10.3 What is Variable Shadowing?
+
+Variable Shadowing happens when a variable declared in an inner scope has the same name as a variable in an outer scope.
+
+The inner variable hides or shadows the outer variable when accessed from the inner scope.
+
+**Example:**
+
+```javascript
+let username = "Global";
+
+function outer() {
+    let username = "Outer";
+
+    function inner() {
+        let username = "Inner";
+        console.log(username);
+    }
+
+    inner();
+}
+
+outer();
+```
+
+**Output:**
+```text
+Inner
+```
+
+**Explanation:**
+
+- Global scope has `username = "Global"`.
+- Outer scope has `username = "Outer"`.
+- Inner scope has `username = "Inner"`.
+- JavaScript finds the nearest matching variable.
+- Therefore, `"Inner"` is printed.
+
+**Important Rules:**
+
+| Declaration | Same scope redeclaration | Reassignment |
+|---|---|---|
+| `var` | Allowed | Allowed |
+| `let` | Not allowed | Allowed |
+| `const` | Not allowed | Not allowed |
+
+The same variable name can be used in different nested scopes, subject to JavaScript's scope and declaration rules.
+
+**Example – `var` redeclaration:**
+
+```javascript
+var age = 25;
+var age = 30;
+
+console.log(age); // 30
+```
+
+**Example – `let` redeclaration:**
+
+```javascript
+let age = 25;
+let age = 30; // SyntaxError
+```
+
+**Example – Shadowing with different nested scopes:**
+
+```javascript
+let company = "Google";
+
+function outer() {
+    let company = "Microsoft";
+
+    function inner() {
+        const company = "Amazon";
+        console.log(company);
+    }
+
+    inner();
+}
+
+outer();
+```
+
+**Output:**
+```text
+Amazon
+```
+
+**Important:** `var` is function-scoped, while `let` and `const` are block-scoped. Mixing `var` with `let` or `const` using the same identifier in an overlapping scope can cause a SyntaxError.
+
+### 10.4 What is Scope Chain Lookup?
+
+Scope Chain Lookup is the mechanism JavaScript uses to search for a variable when it is accessed.
+
+JavaScript searches in the following order:
+
+1. Current scope (inner scope).
+2. Enclosing scope (outer scope).
+3. Global scope.
+4. If the variable is not found, JavaScript throws a `ReferenceError`.
+
+**Example:**
+
+```javascript
+let company = "Google";
+
+function outer() {
+    let role = "QA";
+
+    function inner() {
+        let experience = 3;
+
+        console.log(experience);
+        console.log(role);
+        console.log(company);
+    }
+
+    inner();
+}
+
+outer();
+```
+
+**Output:**
+```text
+3
+QA
+Google
+```
+
+**Explanation:**
+
+- `experience`: Found in the inner scope.
+- `role`: Not found in inner scope, so JavaScript searches the outer scope.
+- `company`: Not found in inner or outer scope, so JavaScript searches the global scope.
+
+JavaScript stops searching as soon as it finds the variable.
+
+**Scope Chain Flow:**
+
+```text
+          Inner Scope
+               |
+               v
+          Outer Scope
+               |
+               v
+          Global Scope
+               |
+               v
+       Variable Not Found
+               |
+               v
+         ReferenceError
+```
+
+### 10.5 Variable Lookup with Shadowing
+
+```javascript
+let name = "Global";
+
+function outer() {
+    let name = "Outer";
+
+    function inner() {
+        console.log(name);
+    }
+
+    inner();
+}
+
+outer();
+```
+
+**Output:**
+```text
+Outer
+```
+
+**Explanation:**
+
+1. JavaScript checks the inner scope.
+2. `name` is not declared inside `inner()`.
+3. JavaScript moves to the outer scope.
+4. It finds `name = "Outer"`.
+5. It stops searching.

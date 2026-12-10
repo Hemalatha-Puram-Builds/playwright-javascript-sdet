@@ -1,36 +1,35 @@
-# 🧪 QA QUEST – SDET Learning Hub
+## 🧠 Product Concept & Ownership
 
-An animated personal learning management system to track my journey towards becoming an SDET / QA Automation Engineer.
+QA QUEST originated from my own learning challenges while preparing for SDET interviews.
 
-## 🚀 Live Website
+I wanted a structured platform that could manage my learning journey, track concepts completed, organise coding practice questions and automatically identify what I should learn next.
 
-Coming soon — GitHub Pages deployment in progress.
+I defined the product requirements, functionality, user workflows and improvement requests. AI tools assisted with the initial UI design and code generation.
 
-## ✨ Features
+## 🏗️ My Contributions
 
-- Overall learning progress dashboard
-- Day-wise learning planner
-- JavaScript, TypeScript and Playwright learning modules
-- Flexible learning order
-- Concept-based coding question tracker
-- Add and delete questions
-- Learning history
-- QA-inspired animated interface
+- Identified the problem and proposed the product solution.
+- Defined functional requirements and expected application behaviour.
+- Designed the learning workflow and progress-tracking logic.
+- Specified flexible learning sequences instead of enforcing a fixed order.
+- Defined question management requirements, including adding and deleting questions.
+- Reviewed generated implementations against the requirements.
+- Identified improvements and directed iterative enhancements.
+- Organised the project for public deployment using GitHub Pages.
 
-## 🛠️ Technologies
 
-- HTML
-- CSS
-- JavaScript
-- Git & GitHub
-- GitHub Pages
+## 🤖 AI-Assisted Development
 
-## 🎯 Project Objective
+AI tools were used to assist with UI design, code generation, debugging guidance and iterative implementation.
 
-To organise my SDET interview preparation, monitor my learning progress and maintain a structured record of coding practice questions.
+I directed the development through requirements, reviewed the generated output and used the project as an opportunity to understand how product ideas translate into working software.
 
-My coding solutions and detailed notes are maintained separately in their respective topic folders.
+AI assistance is acknowledged transparently; the product concept, learning requirements and feature decisions originated from me.
 
----
+## 🎯 Future Engineering Goals
 
-*Built as part of my continuous SDET learning journey.*
+- Introduce shared progress storage so visitors can view my published learning progress.
+- Improve data persistence and synchronisation.
+- Add automated tests for critical functionality.
+- Improve accessibility and responsive behaviour.
+- Continue evolving the application based on practical learning requirements.

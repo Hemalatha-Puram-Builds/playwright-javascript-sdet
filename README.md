@@ -1,35 +1,30 @@
-## 🧠 Product Concept & Ownership
+# 🧪 QA QUEST – SDET Learning Hub
 
-QA QUEST originated from my own learning challenges while preparing for SDET interviews.
+A personal learning dashboard built around my journey towards becoming an SDET / QA Automation Engineer.
 
-I wanted a structured platform that could manage my learning journey, track concepts completed, organise coding practice questions and automatically identify what I should learn next.
+🚀 **[Explore Live Website](https://hemalatha-puram-builds.github.io/playwright-javascript-sdet/)**
 
-I defined the product requirements, functionality, user workflows and improvement requests. AI tools assisted with the initial UI design and code generation.
+## ✨ Features
+- Learning progress dashboard
+- Day-wise learning planner
+- JavaScript, TypeScript and Playwright learning tracks
+- Flexible learning sequence and next-concept tracking
+- Concept-based coding question bank
+- Add and delete questions
+- Learning history
 
-## 🏗️ My Contributions
+## 💡 About the Project
+QA QUEST originated from my own idea to create a structured platform for managing SDET interview preparation.
 
-- Identified the problem and proposed the product solution.
-- Defined functional requirements and expected application behaviour.
-- Designed the learning workflow and progress-tracking logic.
-- Specified flexible learning sequences instead of enforcing a fixed order.
-- Defined question management requirements, including adding and deleting questions.
-- Reviewed generated implementations against the requirements.
-- Identified improvements and directed iterative enhancements.
-- Organised the project for public deployment using GitHub Pages.
+I defined the product requirements, features and workflows. AI tools assisted with UI design and code generation. I reviewed the implementation and guided improvements based on my requirements.
 
+My coding solutions and detailed notes are maintained separately in their respective GitHub folders.
 
-## 🤖 AI-Assisted Development
+## 🎯 Future Plans
+- Shared learning progress
+- Playwright-based automated testing
+- Continuous feature improvements
 
-AI tools were used to assist with UI design, code generation, debugging guidance and iterative implementation.
+---
 
-I directed the development through requirements, reviewed the generated output and used the project as an opportunity to understand how product ideas translate into working software.
-
-AI assistance is acknowledged transparently; the product concept, learning requirements and feature decisions originated from me.
-
-## 🎯 Future Engineering Goals
-
-- Introduce shared progress storage so visitors can view my published learning progress.
-- Improve data persistence and synchronisation.
-- Add automated tests for critical functionality.
-- Improve accessibility and responsive behaviour.
-- Continue evolving the application based on practical learning requirements.
+*An AI-assisted project driven by my own ideas and learning requirements.*

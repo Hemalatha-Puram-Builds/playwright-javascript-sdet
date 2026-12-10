@@ -505,97 +505,187 @@ This deeply nested structure is called callback hell.
 Promises and async/await help manage complex asynchronous operations more cleanly. These are topics to study later.
 
 ---
-
-## 9. Important Differences – Quick Revision
-
-| Concept | Meaning |
-|---|---|
-| Function Declaration | Function declared using the `function` keyword |
-| Function Expression | Function assigned to a variable |
-| Anonymous Function | Function without a name |
-| Named Function | Function with a name |
-| Arrow Function | Shorter function expression syntax |
-| Callback Function | Function passed as an argument to another function |
-| Parameter | Variable defined in a function |
-| Argument | Value passed during a function call |
-| Return | Sends a value back to the caller |
-| Hoisting | Declaration processing before code execution |
-
-**Remember:** These are different ways of defining or using functions. Some categories can overlap. For example, an anonymous function expression can also be used as a callback.
-
 ---
 
-## 10. QA Automation Examples
+## 9. Function Scope
 
-### Example 1: Reusable Validation Function
+Function Scope means a variable declared using `var` inside a function can be accessed anywhere within that function, but cannot be accessed outside the function.
+
+### Example
 
 ```javascript
-function validateStatus(status) {
+function login() {
+    var username = "Lilly";
 
-    if (status === 200) {
-        return "Pass";
-    } else {
-        return "Fail";
-    }
+    console.log(username);
 }
 
-console.log(validateStatus(200));
-```
-
-### Example 2: Arrow Function
-
-```javascript
-const isValidStatus = status => status === 200;
-
-console.log(isValidStatus(200));
-console.log(isValidStatus(404));
+login();
+console.log(username);
 ```
 
 **Output:**
 
 ```text
-true
-false
+Lilly
+ReferenceError: username is not defined
 ```
 
-### Example 3: Callback for Test Execution
+### Why?
+
+- First `console.log()` executes inside the function, so it can access `username`.
+- Second `console.log()` executes outside the function, so it cannot access `username`.
+
+### Function Scope vs Block Scope
+
+| Keyword | Scope |
+|---|---|
+| `var` | Function scope |
+| `let` | Block scope |
+| `const` | Block scope |
+
+**Important:**
+- Function `{ }` creates a function scope for `var`.
+- `if { }`, `for { }` and other blocks create block scopes for `let` and `const`.
+- `var` ignores ordinary block boundaries.
+- `let` and `const` respect block boundaries.
+
+### Example: var inside an if block
 
 ```javascript
-function executeTest(testFunction) {
+function test() {
+    if (true) {
+        var a = 10;
+    }
 
-    console.log("Starting test");
-
-    testFunction();
-
-    console.log("Test completed");
+    console.log(a);
 }
 
-function loginTest() {
-    console.log("Executing login test");
-}
-
-executeTest(loginTest);
+test();
 ```
 
----
+**Output:** `10`
 
-## 11. Practice Checklist
+**Why?**
 
-- [ ] Understand what a function is.
-- [ ] Understand function anatomy.
-- [ ] Understand parameters and arguments.
-- [ ] Understand `return` vs `console.log()`.
-- [ ] Write function declarations independently.
-- [ ] Write function expressions independently.
-- [ ] Understand anonymous and named function expressions.
-- [ ] Understand function hoisting.
-- [ ] Understand the Temporal Dead Zone.
-- [ ] Write arrow functions.
-- [ ] Understand regular vs arrow functions.
-- [ ] Understand callback functions.
-- [ ] Pass named functions as callbacks.
-- [ ] Pass anonymous functions as callbacks.
-- [ ] Pass arrow functions as callbacks.
-- [ ] Practise callback execution flow.
+Even though `a` is declared inside the `if` block, `var` is function-scoped. Therefore, it is accessible throughout the function.
 
----
+### Example: let inside an if block
+
+```javascript
+function test() {
+    if (true) {
+        let b = 20;
+    }
+
+    console.log(b);
+}
+
+test();
+```
+
+**Output:** `ReferenceError`
+
+**Why?**
+
+`let` is block-scoped. Therefore, `b` cannot be accessed outside the `if` block.
+
+### Can we redeclare the same variable using var?
+
+Yes. JavaScript allows redeclaration of `var` variables within the same scope.
+
+```javascript
+var name = "Lilly";
+var name = "Hemlata";
+
+console.log(name);
+```
+
+**Output:** `Hemlata`
+
+### Can we redeclare let and const?
+
+No. Redeclaring `let` or `const` in the same scope produces a `SyntaxError`.
+
+```javascript
+let age = 25;
+let age = 30; // SyntaxError
+```
+
+However, the same variable name can be used in different nested scopes.
+
+### Redeclaration vs Reassignment
+
+| Term | Meaning | Example |
+|---|---|---|
+| Declaration | Creating a variable | `var a;` |
+| Initialization | Giving its first value | `var a = 10;` |
+| Redeclaration | Declaring the same variable again | `var a = 20;` |
+| Reassignment | Updating an existing variable | `a = 30;` |
+
+**Example:**
+
+```javascript
+function test() {
+    var a = 10;
+
+    if (true) {
+        var a = 20;
+    }
+
+    console.log(a);
+}
+
+test();
+```
+
+**Output:** `20`
+
+**Why?**
+
+Both `var a` declarations refer to the same function-scoped variable. The second assignment updates its value to `20`.
+
+### Variable Shadowing
+
+Variable Shadowing occurs when an inner scope declares a variable with the same name as a variable in an outer scope.
+
+```javascript
+function demo() {
+    var x = 10;
+
+    if (true) {
+        let x = 50;
+        console.log(x);
+    }
+
+    console.log(x);
+}
+
+demo();
+```
+
+**Output:**
+
+```text
+50
+10
+```
+
+**Why?**
+
+- Outer `x` belongs to the function scope.
+- Inner `x` belongs to the `if` block.
+- The inner variable takes precedence inside its block.
+- The outer variable remains unchanged.
+
+### Advantages of Function Scope
+
+1. Variables declared inside a function are not directly accessible outside it.
+2. Different functions can use the same variable names independently.
+3. Helps organize code and avoid unnecessary global variables.
+
+### Disadvantages of var
+
+1. Allows accidental redeclaration.
+2. Ignores ordinary block boundaries.
+3. Hoisting can cause unexpected
